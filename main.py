@@ -22,7 +22,9 @@ ENTRY = (
 
 
 def check_gate(text):
-    """Mirror the competition gate: UTF-8, 1-140 characters."""
+    """Mirror the competition gate: UTF-8, 1-140 characters, one line."""
+    if "\n" in text:
+        return "entry must be a single line"
     if not text.strip():
         return "entry is blank"
     if len(text) > 140:
