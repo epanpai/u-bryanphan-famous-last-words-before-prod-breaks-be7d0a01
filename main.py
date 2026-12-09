@@ -44,7 +44,8 @@ def main():
     if target.read_bytes() != payload:
         print("written entry.txt does not match", file=sys.stderr)
         return 1
-    print("wrote %s (%d characters)" % (target, len(ENTRY)))
+    # Byte-exact write verified above; the gate counts characters.
+    print("wrote %s (%d characters, %d bytes)" % (target, len(ENTRY), len(payload)))
     print(ENTRY)
     return 0
 
